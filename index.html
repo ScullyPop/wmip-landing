@@ -83,16 +83,12 @@ section{padding:clamp(64px,9vw,112px) 0;position:relative}
 header{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--hdr-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .wordmark{letter-spacing:.02em;font-size:17px;color:var(--head);white-space:nowrap;text-transform:uppercase}
-.nav-links{display:flex;gap:30px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-4)}
-.nav-links a{white-space:nowrap}
-.nav-links a:hover{color:var(--head)}
 .nav-right{display:flex;align-items:center;gap:14px}
 .nav .btn{padding:12px 18px;font-size:11px}
 .lock-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--head);white-space:nowrap}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pulse 1.6s ease-in-out infinite;flex:none}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(var(--acc-rgb),.6)}50%{box-shadow:0 0 0 6px rgba(var(--acc-rgb),0)}}
 @media(max-width:1280px){.nav-right .lock-tag{display:none}}
-@media(max-width:1040px){.nav-links{display:none}}
 
 /* hero */
 .hero{padding:calc(64px + clamp(14px,3.2vh,44px)) 0 clamp(16px,3vh,40px);background:radial-gradient(ellipse 70% 60% at 75% 40%,rgba(var(--acc-rgb),.18),transparent 70%),var(--bg-deep);border-bottom:1px solid var(--line)}
@@ -279,6 +275,11 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--hdr-bg);backd
 .math{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px}
 .math div{padding:18px}
 .math b{display:block;font-size:30px;color:var(--head)}
+.next{margin-top:28px;border:1px solid var(--line);background:var(--panel);padding:22px}
+.next ol{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.next li{display:flex;gap:12px;align-items:flex-start;color:var(--gray-4);font-size:15px}
+.next li b{color:var(--head)}
+.next .n{flex:none;width:26px;height:26px;display:grid;place-items:center;background:var(--acc);color:#fff;font-weight:800;font-size:13px}
 .math span{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gray-3)}
 @media(max-width:900px){.price-wrap{grid-template-columns:1fr}}
 @media(max-width:420px){.math{grid-template-columns:1fr}}
@@ -582,12 +583,6 @@ footer{border-top:1px solid var(--line);padding:28px 0;background:var(--bg-deep)
 <header>
   <div class="wrap nav">
     <a href="#top" class="wordmark">We'll Make It <span class="pop">POP!</span></a>
-    <nav class="nav-links" aria-label="Sections">
-      <a href="#shift">The Shift</a>
-      <a href="#inside">What's Inside</a>
-      <a href="#tools">PopTools</a>
-      <a href="#pricing">Pricing</a>
-    </nav>
     <div class="nav-right">
       <span class="lock-tag"><span class="dot" aria-hidden="true"></span>$19/mo Lifetime Lock</span>
       <div class="dial" id="dial" role="radiogroup" aria-label="Page skin">
@@ -753,10 +748,10 @@ footer{border-top:1px solid var(--line);padding:28px 0;background:var(--bg-deep)
         <p>We rebuild the library tool by tool. If we need a tool, we make it.</p>
       </div>
       <div class="lattice tools rv d1">
-        <div class="tool"><span class="num">POPTOOL #30</span><h4>PopBoard</h4><p>A live-stream notes board in one file.</p></div>
-        <div class="tool"><span class="num">POPTOOL #31</span><h4>PopVoice</h4><p>Type a script, get a voiceover.</p></div>
-        <div class="tool"><span class="num">POPTOOL #32</span><h4>PopPromo</h4><p>A song and an idea become a beat-synced promo.</p></div>
-        <div class="tool"><span class="num">POPTOOL #33</span><h4>Pop Radio</h4><p>Your own radio station, running offline.</p></div>
+        <div class="tool"><span class="num">POPTOOL</span><h4>PopBoard</h4><p>A live-stream notes board in one file.</p></div>
+        <div class="tool"><span class="num">POPTOOL</span><h4>PopVoice</h4><p>Type a script, get a voiceover.</p></div>
+        <div class="tool"><span class="num">POPTOOL</span><h4>PopPromo</h4><p>A song and an idea become a beat-synced promo.</p></div>
+        <div class="tool"><span class="num">POPTOOL</span><h4>Pop Radio</h4><p>Your own radio station, running offline.</p></div>
       </div>
     </div>
   </section>
@@ -772,6 +767,14 @@ footer{border-top:1px solid var(--line);padding:28px 0;background:var(--bg-deep)
           <div><b>$58</b><span>Saved every month</span></div>
           <div><b>$696</b><span>Saved every year</span></div>
           <div><b class="red">75%</b><span>Off regular</span></div>
+        </div>
+        <div class="next">
+          <span class="label red">What happens next</span>
+          <ol>
+            <li><span class="n">1</span><span>The button opens our community on <b>Skool</b>.</span></li>
+            <li><span class="n">2</span><span>Join at <b>$19 a month</b>. That rate is yours for as long as you stay. Cancel any time.</span></li>
+            <li><span class="n">3</span><span>Open the <b>Classroom</b> and start the 30-Day Roadmap. Say hi in the Arena so we can cheer you on.</span></li>
+          </ol>
         </div>
       </div>
       <div class="price-card rv d1">
