@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your First AI Agent, Step by Step - We'll Make It Pop!</title>
+<meta name="description" content="You watched AI Agents 101. Now set up your first agent with the We'll Make It Pop! community on Skool: the 30-Day Roadmap, our playbooks and SOPs. $19/mo, locked for life.">
+<meta property="og:title" content="Your First AI Agent, Step by Step - We'll Make It Pop!">
+<meta property="og:description" content="The 30-Day Roadmap, our best playbooks, the SOPs. $19/mo, locked for life.">
+<meta property="og:image" content="https://wmip-landing.vercel.app/assets/studio-dark.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+/* Video page: one video, one goal, no menu. Same tokens as index.html (WMIP squared skin). */
+:root{
+  --pop:#f21313;--acc:#f21313;--acc-hot:#ff2e2e;--acc-rgb:242,19,19;
+  --head:#fff;--bg:#0b0b0b;--bg-deep:#050505;--panel:#111;
+  --gray-3:#8f8f8f;--gray-4:#b3b3b3;--gray-5:#d6d6d6;
+  --line:rgba(255,255,255,.09);--line-strong:rgba(255,255,255,.18);
+  --font:'Montserrat',system-ui,sans-serif;
+  --glow:0 6px 28px rgba(var(--acc-rgb),.45);
+  --ease-pop:cubic-bezier(.34,1.56,.64,1);
+  --wrap:860px;--gutter:clamp(18px,4vw,36px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{overflow-x:clip}
+body{font-family:var(--font);background:var(--bg);color:var(--gray-5);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.display{font-weight:900;font-style:italic;text-transform:uppercase;color:var(--head);line-height:1.02;text-wrap:balance}
+.pop{color:var(--pop)}
+.kick{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+
+/* top bar: wordmark only, no links */
+.bar{border-bottom:1px solid var(--line);background:var(--bg-deep)}
+.bar .wrap{height:60px;display:flex;align-items:center}
+.wordmark{font-weight:900;font-style:italic;text-transform:uppercase;color:var(--head);font-size:18px}
+
+/* hero */
+.hero{padding:clamp(48px,9vw,96px) 0 clamp(36px,6vw,56px);background:
+  radial-gradient(60% 80% at 85% 0%,rgba(var(--acc-rgb),.18),transparent 70%),var(--bg)}
+.hero .display{font-size:clamp(38px,7vw,72px);margin:16px 0 20px}
+.lead{font-size:clamp(17px,2.1vw,20px);color:var(--gray-4);max-width:640px}
+.lead b{color:var(--head)}
+
+/* the button */
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:18px 30px;
+  background:var(--acc);color:#fff;font-weight:900;font-style:italic;text-transform:uppercase;
+  font-size:18px;letter-spacing:.02em;box-shadow:var(--glow);transition:transform .25s var(--ease-pop),background .2s}
+.cta:hover{background:var(--acc-hot);transform:translateY(-2px) scale(1.02)}
+.price{margin-top:16px;font-size:15px;color:var(--gray-3)}
+.price s{color:var(--gray-3)}
+.price b{color:var(--head);font-size:20px;font-weight:900}
+
+/* three steps */
+section.step{padding:clamp(40px,6vw,64px) 0;border-top:1px solid var(--line)}
+.step .num{font-weight:900;font-style:italic;font-size:15px;color:var(--acc);letter-spacing:.1em}
+.step h2{font-size:clamp(28px,4.4vw,42px);margin:8px 0 18px}
+.step p{max-width:660px}
+.list{list-style:none;margin-top:18px;display:grid;gap:10px}
+.list li{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);padding:14px 16px}
+.list li b{color:var(--head)}
+.list .n{flex:none;width:28px;height:28px;display:grid;place-items:center;background:var(--acc);color:#fff;font-weight:900;font-size:14px}
+.quote{margin-top:22px;border-left:4px solid var(--acc);padding:6px 0 6px 18px}
+.quote blockquote{font-weight:900;font-style:italic;text-transform:uppercase;color:var(--head);font-size:clamp(18px,2.6vw,24px);line-height:1.2}
+.quote cite{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--gray-3);letter-spacing:.08em;text-transform:uppercase}
+
+/* close */
+.close{padding:clamp(48px,8vw,88px) 0;border-top:1px solid var(--line);text-align:center;background:
+  radial-gradient(50% 90% at 50% 100%,rgba(var(--acc-rgb),.16),transparent 70%),var(--bg-deep)}
+.close .display{font-size:clamp(32px,5.5vw,56px)}
+.cd{margin-top:22px;display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-3)}
+.cd b{display:inline-block;min-width:44px;padding:6px 8px;background:var(--panel);border:1px solid var(--line-strong);color:var(--head);font-size:20px;font-weight:900;font-style:italic;letter-spacing:0}
+.fine{margin-top:16px;font-size:13px;color:var(--gray-3)}
+footer{padding:22px 0;font-size:12px;color:var(--gray-3);text-align:center;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header class="bar"><div class="wrap"><span class="wordmark">We'll Make It <span class="pop">POP!</span></span></div></header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="kick">You just watched AI Agents 101</span>
+      <h1 class="display">Now Build <span class="pop">Your First Agent.</span></h1>
+      <p class="lead">Rohan showed you the loop: <b>look, think, act, check.</b> We'll Make It Pop! is where you set one up for your own business or channel, <b>step by step,</b> with people doing the same thing right next to you.</p>
+      <a class="cta" href="https://www.skool.com/well-make-it-pop-1318/about">Claim Your Seat</a>
+      <p class="price">Regular <s>$77/mo</s> &nbsp;<b>$19/mo</b> &nbsp;locked for life</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="wrap">
+      <span class="num">01 &middot; What it is</span>
+      <h2 class="display">An AI Automation <span class="pop">Community</span> on Skool.</h2>
+      <p>One membership. Everything from the video, laid out so you can follow it:</p>
+      <ul class="list">
+        <li><span class="n">1</span><span><b>The 30-Day Roadmap.</b> Your first agent, one small step a day.</span></li>
+        <li><span class="n">2</span><span><b>Our best playbooks and SOPs.</b> SOP means a written how-to: the exact steps we use, ready to copy.</span></li>
+        <li><span class="n">3</span><span><b>Pipelines.</b> Automations that hand off to each other, so the work keeps moving without you.</span></li>
+        <li><span class="n">4</span><span><b>The Arena.</b> Daily accountability and real feedback on your actual work.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="wrap">
+      <span class="num">02 &middot; What happens next</span>
+      <h2 class="display">Click. Join. <span class="pop">Start Day 1.</span></h2>
+      <ul class="list">
+        <li><span class="n">1</span><span>The button opens our community on <b>Skool</b>.</span></li>
+        <li><span class="n">2</span><span>Join at <b>$19 a month</b>. That rate is yours for as long as you stay. Cancel any time.</span></li>
+        <li><span class="n">3</span><span>Open the <b>Classroom</b> and start the 30-Day Roadmap. Say hi in the Arena so we can cheer you on.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="wrap">
+      <span class="num">03 &middot; Why trust us</span>
+      <h2 class="display">We Run On <span class="pop">Agents.</span></h2>
+      <p>The video you just watched was made by our own agent team, the same way we teach it inside. We don't sell theory. We show you the setup we use every day, and you build yours next to us.</p>
+      <div class="quote">
+        <blockquote>"I'm part of something bigger than me here. Everyone learns; everyone grows together."</blockquote>
+        <cite>WMIP member</cite>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="wrap">
+      <h2 class="display">Your Agent Starts <span class="pop">Today.</span></h2>
+      <a class="cta" href="https://www.skool.com/well-make-it-pop-1318/about">Lock In $19</a>
+      <div class="cd" data-countdown aria-label="This week's Lifetime Lock closes in">
+        <span>This week's Lock closes in</span>
+        <b data-u="d">0</b>d <b data-u="h">00</b>h <b data-u="m">00</b>m <b data-u="s">00</b>s
+      </div>
+      <p class="fine">Monthly. Locked for life. Cancel any time.</p>
+    </div>
+  </section>
+</main>
+
+<footer>&copy; 2026 ScullyPop Productions &middot; We'll Make It Pop!</footer>
+
+<script>
+// weekly countdown: Sunday 11:59:59 PM Central, resets every Monday (same math as index.html)
+(function(){
+  var boxes=document.querySelectorAll('[data-countdown]');if(!boxes.length)return;
+  var fmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+  var days={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+  function left(){
+    var p={};fmt.formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+    var into=(parseInt(p.hour,10)%24)*3600+parseInt(p.minute,10)*60+parseInt(p.second,10);
+    return ((7-days[p.weekday])%7)*86400+(86400-into);
+  }
+  function pad(n){return (n<10?'0':'')+n}
+  function tick(){
+    var s=left(),v={d:Math.floor(s/86400),h:pad(Math.floor(s%86400/3600)),m:pad(Math.floor(s%3600/60)),s:pad(s%60)};
+    boxes.forEach(function(b){b.querySelectorAll('[data-u]').forEach(function(el){el.textContent=v[el.dataset.u]})});
+  }
+  tick();setInterval(tick,1000);
+})();
+</script>
+<!-- Vercel Web Analytics: counts visits to /agents so we can see if the video sends people here -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

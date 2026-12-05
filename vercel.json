@@ -1,5 +1,6 @@
 {
   "rewrites": [
-    { "source": "/:skin(sticky|pink|izzy)", "destination": "/index.html" }
+    { "source": "/:skin(sticky|pink|izzy)", "destination": "/index.html" },
+    { "source": "/agents", "destination": "/agents.html" }
   ]
 }
