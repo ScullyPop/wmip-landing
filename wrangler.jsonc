@@ -1,0 +1,7 @@
+{
+  // Card 288 (December 29, 2026): plain site on Cloudflare Workers (files only, no server code).
+  "name": "wmip-landing",
+  "workers_dev": true,
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." }
+}

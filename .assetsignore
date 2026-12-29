@@ -1,0 +1,7 @@
+.git
+wrangler.jsonc
+vercel.json
+node_modules
+.wrangler
+.tmp
+.hallmark
